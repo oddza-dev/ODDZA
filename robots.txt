@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://oddzatips.com/sitemap.xml
