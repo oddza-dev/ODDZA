@@ -52,7 +52,7 @@ function scrollMainTop(opts) {
 
 const firebaseConfig = {
   apiKey:            "AIzaSyDyL6CgZVuIprC7izQ4arOAcVL9m97GUrA",
-  authDomain:        "bm-surescore.firebaseapp.com",
+  authDomain:        "oddzatips.com",
   projectId:         "bm-surescore",
   storageBucket:     "bm-surescore.firebasestorage.app",
   messagingSenderId: "642404428353",
