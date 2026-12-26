@@ -1,0 +1,28 @@
+#vipSection:has(#vipTierDetail:not(.hidden)) #weekendRoot{display:none}
+.wk{--ink:#24104f;--paper:#fff8e7;--gold:#ffc53d;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:6px;margin:16px 0;overflow:hidden}
+.wk header{background:var(--ink);color:#fff;padding:18px 16px}
+.wk h2{margin:0;font-size:30px;font-weight:800;color:var(--gold)}
+.wk header p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#fff}
+.wk-stats{display:flex;border-bottom:3px dashed var(--ink)}
+.wk-stats div{flex:1;padding:14px 16px}
+.wk-stats b{display:block;font-size:32px;font-weight:800}
+.wk-time{background:var(--gold);padding:12px 16px}
+.wk-time span,.wk-time small{display:block;font-size:13px}
+.wk-time strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.wk-legs{list-style:none;margin:0;padding:0 16px}
+.wk-legs li{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 18px;border-left:3px solid var(--ink);position:relative}
+.wk-legs li::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);box-sizing:border-box}
+.wk-legs small{display:block;opacity:.75}
+#wkBuy,#wkMsg,#wkAdmin{padding:0 16px}
+.wk-plans{display:grid;gap:8px;margin:16px 0 10px}
+.wk .plan-card{display:grid;grid-template-columns:1fr auto;text-align:left;width:100%;margin:0;padding:12px;background:#fff;color:var(--ink);border:2px solid #cfc3e8;border-radius:6px;font:inherit}
+.wk .plan-card.selected{border-color:var(--ink);background:#efe8ff}
+.wk .plan-card b{grid-column:2;grid-row:1/3;align-self:center}
+.wk .vp-name{font-weight:700}.wk .vp-dur{grid-column:1;font-size:12px}
+.wk button:not(.plan-card){background:var(--ink);color:#fff;border:0;border-radius:6px;padding:12px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.wk .wk-main{width:100%}
+.wk-code{display:flex;gap:8px;margin-top:10px}
+.wk input,.wk textarea,.wk select{flex:1;min-width:0;width:100%;box-sizing:border-box;padding:10px;border:2px solid #cfc3e8;border-radius:6px;background:#fff;color:var(--ink);font:inherit;margin-bottom:6px}
+.wk-note{font-size:12px;line-height:1.5}
+.wk [hidden]{display:none}
+.wk :focus-visible{outline:3px solid #e0661a;outline-offset:2px}
