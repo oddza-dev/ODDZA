@@ -645,6 +645,13 @@ function syncChatUser(user) {
   runPendingRead();
   window.__openChatFromPush && window.__openChatFromPush();                                    // notification was tapped before login finished
 }
+// Android app: a tapped notification opens the site with ?push=chat or ?push=read.
+const pushAct = new URLSearchParams(location.search).get("push");
+if (pushAct) {
+  if (pushAct === "read") window.__pendingMarkRead = Date.now();
+  if (pushAct === "chat") window.__pendingOpenChat = Date.now();
+  try { history.replaceState(history.state, "", location.pathname); } catch {}
+}
 onAuthStateChanged(auth, syncChatUser);
 onIdTokenChanged(auth, syncChatUser);
 window.addEventListener("oddza:account-ready", () => syncChatUser(auth.currentUser));
