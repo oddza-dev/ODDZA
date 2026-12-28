@@ -14,10 +14,14 @@ function findToken(o, depth = 0) {
 self.registration.showNotification = (title, options = {}) => {
   if (!String(title).startsWith("Oddza Support")) return show(title, options);
   const token = findToken(options.data);
+  // One bullet per message: a list when expanded, and still readable when Android squeezes it into one line
+  const lines = String(options.body || "").split("\n").filter(Boolean);
+  const body = lines.length > 1 ? lines.map(l => "• " + l).join("\n") : lines[0] || "";
   return show(title, {
     ...options,
+    body,
     tag: "oddza-chat", renotify: true,
-    data: { ...options.data, ozChat: { token, title, body: options.body || "" } },
+    data: { ...options.data, ozChat: { token, title } },
     actions: [
       { action: "oz-reply", title: "Reply", ...(token ? { type: "text", placeholder: "Type a message" } : {}) },
       { action: "oz-read", title: "Mark as read" }
@@ -46,5 +50,7 @@ self.addEventListener("notificationclick", event => {
     if (isReply) return again("You: " + text);
   }).catch(() => again(isReply ? "Not confirmed. Open the chat to check: " + text : "Not marked as read. Open the chat.")));
 });
+
+self.addEventListener("install", () => self.skipWaiting());   // a new version takes over at once
 
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
